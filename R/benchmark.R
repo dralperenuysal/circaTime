@@ -276,14 +276,18 @@ benchmarkPhase <- function(se, truth_col, methods = "timetable", assay_name = NU
 #' [benchmarkPhase()] has no way to ask it - there is exactly one train/test split
 #' here, fixed by which dataset a sample belongs to, not `nFolds` random ones. This
 #' function is not a parallel benchmarking harness, though: it reuses the same
-#' engine registry, gene-name-based fit/predict matching (each engine's own
-#' `predict` function already intersects `fit$genes` against `rownames(testMat)`,
-#' so `trainSe`/`testSe` do not need to share an identical gene panel), and
-#' circular-error metrics that [benchmarkPhase()] uses internally.
+#' engine registry and circular-error metrics that [benchmarkPhase()] uses
+#' internally.
+#'
+#' Before fitting, each engine's training matrix is restricted to the genes whose
+#' names (rownames) also occur in `testSe`, so `trainSe`/`testSe` do not need to
+#' share an identical gene panel. Matching is exact, except for tauFisher, which
+#' ignores case. Only the test set's gene *names* are used, never its expression
+#' values or truth labels. No cross-platform rescaling is applied.
 #'
 #' @param trainSe,testSe `SummarizedExperiment` objects to fit on and score
 #'   against, respectively (e.g. a microarray cohort and an RNA-seq cohort of the
-#'   same tissue). Their gene panels need not match exactly.
+#'   same tissue). Their gene panels need not match exactly, but must overlap.
 #' @param truth_col Name of the `colData` column holding ground-truth phase, in
 #'   `[0, period)`. Must exist in both `trainSe` and `testSe`.
 #' @param methods Character vector of engine names; see [benchmarkPhase()].
@@ -304,16 +308,12 @@ benchmarkPhase <- function(se, truth_col, methods = "timetable", assay_name = NU
 #'
 #'   If an engine's `fit`/`predict` call actually *errors*, that method's
 #'   predictions are all `NA` and `n_failed` records how many test samples were
-#'   lost, exactly as [benchmarkPhase()] does for a failed fold. Separately, three
-#'   of the four wrapped engines ([predictZeitZeiger()], [predictTimeSignatR()],
-#'   and [predictTauFisher()]) require the *entire* fitted gene set to be present
-#'   in `testMat` and silently return all-`NA` phase (no error at all) when it is
-#'   not - only [predictMolecularTimetable()] tolerates partial gene-panel overlap
-#'   (see their own docs). That case shows up here as `n = 0` with `n_failed = 0`
-#'   (not counted as a "failure" - nothing errored), not `n_failed = n`; check `n`
-#'   as well as `n_failed` when auditing a transfer result, and see
-#'   `notes/decisions.md` for a worked example against real cross-platform data.
-#'   This never fabricates a result for a failed sample (AGENTS.md Section 0.3).
+#'   lost, exactly as [benchmarkPhase()] does for a failed fold. An engine can also
+#'   return `NA` phase without erroring; that shows up as a reduced `n` with
+#'   `n_failed = 0`, so check `n` as well as `n_failed`. This never fabricates a
+#'   result for a failed sample (AGENTS.md Section 0.3). A non-`NA` prediction is
+#'   not evidence of a successful transfer: an engine may return nearly the same
+#'   phase for every sample, so inspect `residuals$pred`.
 #' @examples
 #' set.seed(1)
 #' makeSe <- function(n) {
@@ -374,9 +374,18 @@ transferPhase <- function(trainSe, testSe, truth_col, methods = "timetable",
 
     fitArgs <- .threadPeriod(engine, fitArgs, period, m, "transferPhase")
 
+    # Fit only on genes the test panel also has: most engines return all-NA if any
+    # fitted gene is absent at predict time. tauFisher matches case-insensitively.
+    key <- if (m == "taufisher") toupper else identity
+    shared <- key(rownames(trainMat)) %in% key(rownames(testMat))
+    if (!any(shared)) {
+      stop("trainSe and testSe share no gene identifiers (rownames)")
+    }
+    sharedTrainMat <- trainMat[shared, , drop = FALSE]
+
     fitResult <- tryCatch(
       {
-        fitObj <- do.call(engine$fit, c(list(trainMat = trainMat, trainTime = trainTime), fitArgs))
+        fitObj <- do.call(engine$fit, c(list(trainMat = sharedTrainMat, trainTime = trainTime), fitArgs))
         predDf <- do.call(engine$predict, c(list(fit = fitObj, testMat = testMat), predictArgs))
         list(phase = predDf$phase, error = NA_character_)
       },

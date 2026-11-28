@@ -1,3 +1,11 @@
+# circaTime 1.1.4
+
+* `transferPhase()` now fits each engine only on genes also present in the test
+  set. Previously ZeitZeiger, TimeSignatR and tauFisher returned all-`NA` phase,
+  without an error, whenever any fitted gene was missing from the test panel.
+  Because the training gene set can now differ, Molecular Timetable transfer
+  results may also change slightly. Inputs sharing no gene names are now an error.
+
 # circaTime 1.1.3
 
 * Fixed the `R CMD check` ERROR on the Bioconductor build servers: the

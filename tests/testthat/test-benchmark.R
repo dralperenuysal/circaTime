@@ -237,6 +237,32 @@ test_that("transferPhase tolerates a train/test gene panel that only partially o
   expect_true(all(!is.na(tb$residuals$pred)))
 })
 
+test_that("transferPhase fits on shared genes only, for engines needing every fitted gene", {
+  pair <- makeTransferPair(nGenes = 40, nTrain = 60, nTest = 30, seed = 1)
+  testSe <- pair$test[1:20, ]
+  # like ZeitZeiger/TimeSignatR: all-NA unless every fitted gene is in testMat
+  strictEngine <- list(
+    fit = function(trainMat, trainTime, ...) list(genes = rownames(trainMat)),
+    predict = function(fit, testMat, ...) {
+      ok <- all(fit$genes %in% rownames(testMat))
+      data.frame(phase = rep(if (ok) 1 else NA_real_, ncol(testMat)))
+    },
+    supervised = TRUE
+  )
+  oldRegistry <- circaTime:::.circaTimeEngines
+  on.exit(utils::assignInNamespace(".circaTimeEngines", oldRegistry, ns = "circaTime"), add = TRUE)
+  utils::assignInNamespace(".circaTimeEngines", c(oldRegistry, list(strict = strictEngine)), ns = "circaTime")
+
+  tb <- transferPhase(pair$train, testSe, truth_col = "phase", methods = "strict",
+                      train_assay_name = "expr", test_assay_name = "expr")
+  expect_equal(tb$summary$n, ncol(testSe))
+
+  rownames(testSe) <- paste0("other", seq_len(nrow(testSe)))
+  expect_error(transferPhase(pair$train, testSe, truth_col = "phase", methods = "strict",
+                             train_assay_name = "expr", test_assay_name = "expr"),
+               "share no gene")
+})
+
 test_that("transferPhase records a whole-method failure as all-NA predictions with n_failed set", {
   trainSe <- makeSyntheticSE(seed = 1)
   testSe <- makeSyntheticSE(nSamples = 10, seed = 2)

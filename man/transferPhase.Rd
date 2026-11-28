@@ -18,7 +18,7 @@ transferPhase(
 \arguments{
 \item{trainSe, testSe}{\code{SummarizedExperiment} objects to fit on and score
 against, respectively (e.g. a microarray cohort and an RNA-seq cohort of the
-same tissue). Their gene panels need not match exactly.}
+same tissue). Their gene panels need not match exactly, but must overlap.}
 
 \item{truth_col}{Name of the \code{colData} column holding ground-truth phase, in
 \verb{[0, period)}. Must exist in both \code{trainSe} and \code{testSe}.}
@@ -46,16 +46,12 @@ method (\code{method}, \code{circular_mae}, \code{circular_cor}, \code{n}, \code
 
 If an engine's \code{fit}/\code{predict} call actually \emph{errors}, that method's
 predictions are all \code{NA} and \code{n_failed} records how many test samples were
-lost, exactly as \code{\link[=benchmarkPhase]{benchmarkPhase()}} does for a failed fold. Separately, three
-of the four wrapped engines (\code{\link[=predictZeitZeiger]{predictZeitZeiger()}}, \code{\link[=predictTimeSignatR]{predictTimeSignatR()}},
-and \code{\link[=predictTauFisher]{predictTauFisher()}}) require the \emph{entire} fitted gene set to be present
-in \code{testMat} and silently return all-\code{NA} phase (no error at all) when it is
-not - only \code{\link[=predictMolecularTimetable]{predictMolecularTimetable()}} tolerates partial gene-panel overlap
-(see their own docs). That case shows up here as \code{n = 0} with \code{n_failed = 0}
-(not counted as a "failure" - nothing errored), not \code{n_failed = n}; check \code{n}
-as well as \code{n_failed} when auditing a transfer result, and see
-\code{notes/decisions.md} for a worked example against real cross-platform data.
-This never fabricates a result for a failed sample (AGENTS.md Section 0.3).
+lost, exactly as \code{\link[=benchmarkPhase]{benchmarkPhase()}} does for a failed fold. An engine can also
+return \code{NA} phase without erroring; that shows up as a reduced \code{n} with
+\code{n_failed = 0}, so check \code{n} as well as \code{n_failed}. This never fabricates a
+result for a failed sample (AGENTS.md Section 0.3). A non-\code{NA} prediction is
+not evidence of a successful transfer: an engine may return nearly the same
+phase for every sample, so inspect \code{residuals$pred}.
 }
 \description{
 Fits each engine on one \code{SummarizedExperiment} and scores it on a \emph{different}
@@ -66,10 +62,15 @@ predicts held-out samples from the \emph{same} dataset it was trained on) and
 \code{\link[=benchmarkPhase]{benchmarkPhase()}} has no way to ask it - there is exactly one train/test split
 here, fixed by which dataset a sample belongs to, not \code{nFolds} random ones. This
 function is not a parallel benchmarking harness, though: it reuses the same
-engine registry, gene-name-based fit/predict matching (each engine's own
-\code{predict} function already intersects \code{fit$genes} against \code{rownames(testMat)},
-so \code{trainSe}/\code{testSe} do not need to share an identical gene panel), and
-circular-error metrics that \code{\link[=benchmarkPhase]{benchmarkPhase()}} uses internally.
+engine registry and circular-error metrics that \code{\link[=benchmarkPhase]{benchmarkPhase()}} uses
+internally.
+}
+\details{
+Before fitting, each engine's training matrix is restricted to the genes whose
+names (rownames) also occur in \code{testSe}, so \code{trainSe}/\code{testSe} do not need to
+share an identical gene panel. Matching is exact, except for tauFisher, which
+ignores case. Only the test set's gene \emph{names} are used, never its expression
+values or truth labels. No cross-platform rescaling is applied.
 }
 \examples{
 set.seed(1)
