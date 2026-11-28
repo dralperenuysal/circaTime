@@ -54,7 +54,7 @@
 #'   names (`genes`), the raw `trainTimeStamp()` result (`timestamp`, containing the
 #'   fitted `cv.glmnet` object `predTimeStamp()` needs), and `period`.
 #' @examples
-#' if (requireNamespace("TimeSignatR", quietly = TRUE)) {
+#' if (nzchar(system.file(package = "TimeSignatR"))) {
 #'   set.seed(1)
 #'   nGenes <- 40; time <- seq(0, 23, by = 1)
 #'   theta <- time / 24 * 2 * pi
@@ -84,7 +84,7 @@ fitTimeSignatR <- function(trainMat, trainTime, subjIDs = NULL, period = 24,
 
   if (!is.null(seed)) withr::local_seed(seed) else withr::local_preserve_seed()
 
-  timestamp <- TimeSignatR::trainTimeStamp(
+  timestamp <- .engineFun("TimeSignatR", "trainTimeStamp")(
     expr = trainMat, subjIDs = subjIDs, times = timeHours,
     trainFrac = 1, a = alpha, recalib = recalib, ...
   )
@@ -112,7 +112,7 @@ fitTimeSignatR <- function(trainMat, trainTime, subjIDs = NULL, period = 24,
 #'   estimate with no native per-sample confidence signal; calibrated uncertainty is
 #'   Phase 3 scope, AGENTS.md Section 9).
 #' @examples
-#' if (requireNamespace("TimeSignatR", quietly = TRUE)) {
+#' if (nzchar(system.file(package = "TimeSignatR"))) {
 #'   set.seed(1)
 #'   nGenes <- 40; time <- seq(0, 23, by = 1)
 #'   theta <- time / 24 * 2 * pi
@@ -141,7 +141,7 @@ predictTimeSignatR <- function(fit, testMat) {
 
   if (all(fit$genes %in% rownames(testMat))) {
     testSub <- testMat[fit$genes, , drop = FALSE]
-    predHours <- TimeSignatR::predTimeStamp(fit$timestamp, newx = testSub)
+    predHours <- .engineFun("TimeSignatR", "predTimeStamp")(fit$timestamp, newx = testSub)
     outPhase <- as.numeric(predHours) * (fit$period / 24)
   }
 

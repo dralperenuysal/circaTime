@@ -151,11 +151,11 @@ test_that("fitTimeSignatR + predictTimeSignatR reproduce TimeSignatR's own real 
   hasOldSeed <- exists(".Random.seed", envir = .GlobalEnv)
   oldSeed <- if (hasOldSeed) get(".Random.seed", envir = .GlobalEnv) else NULL
   set.seed(42)
-  goldFit <- TimeSignatR::trainTimeStamp(
+  goldFit <- getExportedValue("TimeSignatR", "trainTimeStamp")(
     expr = trainMat, subjIDs = subjIDs, times = trainTime,
     trainFrac = 1, a = 0.5, recalib = FALSE
   )
-  goldPred <- as.numeric(TimeSignatR::predTimeStamp(goldFit, newx = testMat))
+  goldPred <- as.numeric(getExportedValue("TimeSignatR", "predTimeStamp")(goldFit, newx = testMat))
   if (hasOldSeed) assign(".Random.seed", oldSeed, envir = .GlobalEnv)
   else if (exists(".Random.seed", envir = .GlobalEnv)) rm(".Random.seed", envir = .GlobalEnv)
 

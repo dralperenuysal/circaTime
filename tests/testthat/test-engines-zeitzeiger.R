@@ -126,9 +126,9 @@ test_that("fitZeitZeiger + predictZeitZeiger reproduce zeitzeiger's own vignette
   xTest <- x[-idxTrain, , drop = FALSE]; timeTest <- time[-idxTrain]
 
   # Gold: the vignette's own calls, bypassing our wrapper entirely.
-  fitResult <- zeitzeiger::zeitzeigerFit(xTrain, timeTrain)
-  spcResult <- zeitzeiger::zeitzeigerSpc(fitResult$xFitMean, fitResult$xFitResid, sumabsv = 1)
-  predResult <- zeitzeiger::zeitzeigerPredict(xTrain, timeTrain, xTest, spcResult, nSpc = 2)
+  fitResult <- getExportedValue("zeitzeiger", "zeitzeigerFit")(xTrain, timeTrain)
+  spcResult <- getExportedValue("zeitzeiger", "zeitzeigerSpc")(fitResult$xFitMean, fitResult$xFitResid, sumabsv = 1)
+  predResult <- getExportedValue("zeitzeiger", "zeitzeigerPredict")(xTrain, timeTrain, xTest, spcResult, nSpc = 2)
   goldPred <- as.numeric(predResult$timePred[, 1])
 
   # circaTime convention: genes(features) x samples(observations), so transpose the

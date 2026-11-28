@@ -1,3 +1,9 @@
+# circaTime 1.1.3
+
+* Fixed the `R CMD check` ERROR on the Bioconductor build servers: the
+  GitHub-only engine packages (tauFisher, TimeSignatR, zeitzeiger) are no longer
+  listed in `Suggests`. They remain optional and are used when installed.
+
 # circaTime 1.1.2
 
 * Removed references to the unpublished `circaTimeData` package; the

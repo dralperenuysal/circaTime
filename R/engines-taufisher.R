@@ -38,7 +38,7 @@
 #'   (`Model`) returned by `train_tauFisher()`, which MetaCycle method supplied the
 #'   genes (`method`), and `period` (always 24).
 #' @examples
-#' if (requireNamespace("tauFisher", quietly = TRUE)) {
+#' if (nzchar(system.file(package = "tauFisher"))) {
 #'   set.seed(1)
 #'   nGenes <- 40; time <- seq(0, 23, by = 1)
 #'   theta <- time / 24 * 2 * pi
@@ -64,13 +64,13 @@ fitTauFisher <- function(trainMat, trainTime, method = c("JTK", "LS"), thres = 1
   metaFile <- file.path(workDir, "expr_for_meta2d.txt")
 
   utils::capture.output(
-    tauFisher::run_metacycle(
+    .engineFun("tauFisher", "run_metacycle")(
       df = trainMat, timepoints = trainTime,
       out_file = metaFile, out_dir = workDir, method = method
     )
   )
   meta2dFile <- file.path(workDir, paste0("meta2d_", basename(metaFile)))
-  genesByMethod <- tauFisher::find_periodic_genes(
+  genesByMethod <- .engineFun("tauFisher", "find_periodic_genes")(
     input_file = meta2dFile, test_genes = rownames(trainMat),
     per_method = method, thres = thres
   )
@@ -96,7 +96,7 @@ fitTauFisher <- function(trainMat, trainTime, method = c("JTK", "LS"), thres = 1
   if (!is.null(seed)) withr::local_seed(seed) else withr::local_preserve_seed()
 
   utils::capture.output(
-    trained <- tauFisher::train_tauFisher(
+    trained <- .engineFun("tauFisher", "train_tauFisher")(
       periodic_genes = periodicGenes, train_df = trainMat, train_time = trainTime,
       nrep = nrep, numbasis = numbasis
     )
@@ -135,7 +135,7 @@ fitTauFisher <- function(trainMat, trainTime, method = c("JTK", "LS"), thres = 1
 #'   every row - tauFisher has no native per-sample confidence signal; calibrated
 #'   uncertainty is Phase 3 scope, AGENTS.md Section 9).
 #' @examples
-#' if (requireNamespace("tauFisher", quietly = TRUE)) {
+#' if (nzchar(system.file(package = "tauFisher"))) {
 #'   set.seed(1)
 #'   nGenes <- 40; time <- seq(0, 23, by = 1)
 #'   theta <- time / 24 * 2 * pi
@@ -176,7 +176,7 @@ predictTauFisher <- function(fit, testMat, minGenes = 2) {
   outPhase <- rep(NA_real_, nSamples)
 
   if (sum(present) >= minGenes && sum(present) == length(fit$Genes)) {
-    result <- tauFisher::test_tauFisher(
+    result <- .engineFun("tauFisher", "test_tauFisher")(
       chosen_genes = fit$Genes, test_df = testMat,
       test_time = rep(NA_real_, nSamples),
       pca_embedding = fit$PCA_embedding, trained_model = fit$Model

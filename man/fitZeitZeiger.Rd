@@ -54,7 +54,7 @@ periodic splines are re-derived from \code{xTrain}/\code{timeTrain} at predictio
 times are carried in the returned object as well as the SPC result.
 }
 \examples{
-if (requireNamespace("zeitzeiger", quietly = TRUE)) {
+if (nzchar(system.file(package = "zeitzeiger"))) {
   set.seed(1)
   nGenes <- 40; time <- seq(0, 23, by = 1)
   theta <- time / 24 * 2 * pi

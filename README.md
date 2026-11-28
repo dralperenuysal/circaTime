@@ -45,8 +45,8 @@ remotes::install_github("dralperenuysal/circaTime")
 Three of the wrapped engines ([`tauFisher`](https://github.com/micnngo/tauFisher),
 [`TimeSignatR`](https://github.com/braunr/TimeSignatR),
 [`zeitzeiger`](https://github.com/hugheylab/zeitzeiger)) live only on GitHub, so they
-are `Suggests`, not hard dependencies — `circaTime` installs and works (Molecular
-Timetable engine included) without them. Install whichever ones you need separately:
+are optional and are not installed automatically — `circaTime` installs and works
+(Molecular Timetable engine included) without them. Install whichever ones you need separately:
 
 ```r
 remotes::install_github("micnngo/tauFisher")

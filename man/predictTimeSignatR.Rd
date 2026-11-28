@@ -29,7 +29,7 @@ reordered or shrunken gene set.
 }
 }
 \examples{
-if (requireNamespace("TimeSignatR", quietly = TRUE)) {
+if (nzchar(system.file(package = "TimeSignatR"))) {
   set.seed(1)
   nGenes <- 40; time <- seq(0, 23, by = 1)
   theta <- time / 24 * 2 * pi

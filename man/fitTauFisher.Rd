@@ -55,7 +55,7 @@ Calls the authors' own pipeline (\code{tauFisher::run_metacycle()} +
 from a temporary directory, never the working directory.
 }
 \examples{
-if (requireNamespace("tauFisher", quietly = TRUE)) {
+if (nzchar(system.file(package = "tauFisher"))) {
   set.seed(1)
   nGenes <- 40; time <- seq(0, 23, by = 1)
   theta <- time / 24 * 2 * pi

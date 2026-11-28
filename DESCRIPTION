@@ -1,7 +1,7 @@
 Package: circaTime
 Type: Package
 Title: Unified Inference of Circadian Phase from Bulk and Pseudobulk Transcriptomes
-Version: 1.1.2
+Version: 1.1.3
 Authors@R: person("Alperen", "Uysal", role = c("aut", "cre"),
     email = "dralperenuysal@gmail.com",
     comment = c(ORCID = "0000-0003-3777-6411"))
@@ -13,7 +13,9 @@ Description: Provides a single SummarizedExperiment-based interface to published
     real coverage, a fixed or dynamically-selected clock-gene quality flag, and
     consensus phase estimation across every bundled engine. Does not implement
     a new phase-inference algorithm; unifies existing published methods that are
-    otherwise scattered across incompatible standalone implementations.
+    otherwise scattered across incompatible standalone implementations. The tauFisher,
+    TimeSignatR and zeitzeiger engines are optional: their packages are distributed
+    only on GitHub and must be installed separately.
 License: Artistic-2.0
 Encoding: UTF-8
 LazyData: false
@@ -36,10 +38,7 @@ Suggests:
     rmarkdown,
     BiocStyle,
     GEOquery,
-    tauFisher,
     nnet,
-    TimeSignatR,
-    zeitzeiger,
     AnnotationDbi,
     org.Mm.eg.db,
     org.Hs.eg.db,

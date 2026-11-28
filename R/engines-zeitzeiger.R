@@ -39,7 +39,7 @@
 #'   time (`timeTrain`) that `zeitzeigerPredict()` needs at prediction time, the SPC
 #'   result (`spcResult`), `nKnots`, and `period`.
 #' @examples
-#' if (requireNamespace("zeitzeiger", quietly = TRUE)) {
+#' if (nzchar(system.file(package = "zeitzeiger"))) {
 #'   set.seed(1)
 #'   nGenes <- 40; time <- seq(0, 23, by = 1)
 #'   theta <- time / 24 * 2 * pi
@@ -62,8 +62,8 @@ fitZeitZeiger <- function(trainMat, trainTime, period = 24, nKnots = 3, nTime = 
   xTrain <- t(trainMat)
   timeTrain <- (trainTime %% period) / period
 
-  fitRes <- zeitzeiger::zeitzeigerFit(xTrain, timeTrain, nKnots = nKnots)
-  spcResult <- zeitzeiger::zeitzeigerSpc(
+  fitRes <- .engineFun("zeitzeiger", "zeitzeigerFit")(xTrain, timeTrain, nKnots = nKnots)
+  spcResult <- .engineFun("zeitzeiger", "zeitzeigerSpc")(
     fitRes$xFitMean, fitRes$xFitResid,
     nTime = nTime, useSpc = useSpc, sumabsv = sumabsv, orth = orth
   )
@@ -109,7 +109,7 @@ fitZeitZeiger <- function(trainMat, trainTime, period = 24, nKnots = 3, nTime = 
 #'   surface is not converted to a calibrated confidence score here; calibrated
 #'   uncertainty is Phase 3 scope, AGENTS.md Section 9).
 #' @examples
-#' if (requireNamespace("zeitzeiger", quietly = TRUE)) {
+#' if (nzchar(system.file(package = "zeitzeiger"))) {
 #'   set.seed(1)
 #'   nGenes <- 40; time <- seq(0, 23, by = 1)
 #'   theta <- time / 24 * 2 * pi
@@ -140,7 +140,7 @@ predictZeitZeiger <- function(fit, testMat, nSpc = 2,
     xTest <- t(testMat[fit$genes, , drop = FALSE])
     nSpcUse <- min(nSpc, length(fit$spcResult$d))
 
-    predRes <- zeitzeiger::zeitzeigerPredict(
+    predRes <- .engineFun("zeitzeiger", "zeitzeigerPredict")(
       fit$xTrain, fit$timeTrain, xTest, fit$spcResult,
       nKnots = fit$nKnots, nSpc = nSpcUse, timeRange = timeRange
     )

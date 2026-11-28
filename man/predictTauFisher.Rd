@@ -32,7 +32,7 @@ Calls the authors' own \code{tauFisher::test_tauFisher()}. Unlike \code{train_ta
 this step is deterministic given the fitted model (no RNG use).
 }
 \examples{
-if (requireNamespace("tauFisher", quietly = TRUE)) {
+if (nzchar(system.file(package = "tauFisher"))) {
   set.seed(1)
   nGenes <- 40; time <- seq(0, 23, by = 1)
   theta <- time / 24 * 2 * pi

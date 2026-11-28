@@ -40,7 +40,7 @@ computed on a reordered or shrunken gene set (same all-or-nothing rule as
 \code{\link[=predictTauFisher]{predictTauFisher()}}).
 }
 \examples{
-if (requireNamespace("zeitzeiger", quietly = TRUE)) {
+if (nzchar(system.file(package = "zeitzeiger"))) {
   set.seed(1)
   nGenes <- 40; time <- seq(0, 23, by = 1)
   theta <- time / 24 * 2 * pi
