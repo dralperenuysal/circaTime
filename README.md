@@ -4,8 +4,8 @@ A unified [Bioconductor](https://bioconductor.org) interface for inferring circa
 phase (time of sample collection relative to the internal clock) from bulk and
 donor-level pseudobulk transcriptomes.
 
-**Status: submitted to Bioconductor.**
-See [Installation](#installation) below for how to install in the meantime.
+**Available on [Bioconductor](https://bioconductor.org/packages/circaTime)** since
+release 3.24. DOI: [10.18129/B9.bioc.circaTime](https://doi.org/10.18129/B9.bioc.circaTime)
 
 ## Why
 
@@ -26,13 +26,19 @@ trained on one species and platform score data from another.
 
 ## Installation
 
-`circaTime` has been submitted to Bioconductor and has not yet been accepted.
-Until it is, install the development version directly from GitHub:
+Install the release version from Bioconductor (R >= 4.6):
 
 ```r
-if (!requireNamespace("remotes", quietly = TRUE)) {
-  install.packages("remotes")
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
 }
+BiocManager::install("circaTime")
+```
+
+Or install the GitHub version, which may be ahead of the release
+(requires the `remotes` package):
+
+```r
 remotes::install_github("dralperenuysal/circaTime")
 ```
 
@@ -51,16 +57,6 @@ remotes::install_github("hugheylab/zeitzeiger")
 Non-symbol gene identifiers (Ensembl/Entrez/RefSeq) and cross-species ortholog
 mapping (`standardizeGeneIds()`, `mapOrthologs()`) are also optional: install
 `AnnotationDbi`, `org.Mm.eg.db`/`org.Hs.eg.db`, and `babelgene` if you need them.
-
-**Once `circaTime` is accepted into Bioconductor**, this section will be replaced with
-the standard:
-
-```r
-if (!requireNamespace("BiocManager", quietly = TRUE)) {
-  install.packages("BiocManager")
-}
-BiocManager::install("circaTime")
-```
 
 ## Usage
 
@@ -151,5 +147,9 @@ standard license requirements.
 
 ## Citation
 
-A manuscript describing `circaTime`'s benchmarking results and uncertainty layer is in
-preparation. Citation details will be added here once available.
+Until the manuscript describing `circaTime`'s benchmarking results and uncertainty
+layer is published, please cite the package by its DOI:
+
+> Uysal A. *circaTime: Unified Inference of Circadian Phase from Bulk and Pseudobulk
+> Transcriptomes.* Bioconductor.
+> [doi:10.18129/B9.bioc.circaTime](https://doi.org/10.18129/B9.bioc.circaTime)

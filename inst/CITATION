@@ -6,18 +6,7 @@ bibentry(
   author  = person("Alperen", "Uysal", email = "dralperenuysal@gmail.com",
                     comment = c(ORCID = "0000-0003-3777-6411")),
   year    = "2026",
-  note    = "R package version 0.99.2",
-  url     = "https://github.com/dralperenuysal/circaTime"
+  note    = paste("R package version", meta$Version),
+  doi     = "10.18129/B9.bioc.circaTime",
+  url     = "https://bioconductor.org/packages/circaTime"
 )
-
-bibentry(
-  bibtype = "Unpublished",
-  title   = "circaTime: a unified interface for inferring circadian phase from bulk and pseudobulk transcriptomes",
-  author  = person("Alperen", "Uysal", email = "dralperenuysal@gmail.com",
-                    comment = c(ORCID = "0000-0003-3777-6411")),
-  year    = "2026",
-  note    = "Manuscript in preparation"
-)
-
-citFooter("The second entry is a manuscript draft, not yet submitted or published;",
-          "this file will be updated with final publication details once available.")

@@ -1,3 +1,8 @@
+# circaTime 1.1.1
+
+* README and `citation("circaTime")` updated for the Bioconductor release
+  (installation instructions and package DOI).
+
 # circaTime 0.99.3
 
 * `.coherenceOnBlock()` (the internal helper behind `clockCoherence()`'s
