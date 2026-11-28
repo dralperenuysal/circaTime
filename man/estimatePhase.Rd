@@ -147,8 +147,7 @@ the same convention \code{\link[=clockAmplitude]{clockAmplitude()}}/\code{\link[
 genes in a \emph{different} species' symbol convention than the bundled model - see
 those arguments below - but this remains one-to-one symbol/ortholog matching,
 not full Ensembl-ID mapping within a single species (see \code{\link[=standardizeGeneIds]{standardizeGeneIds()}}
-for that). A larger multi-species/tissue reference cohort (the \code{circaTimeData}
-ExperimentHub package, AGENTS.md Section 9 Phase 4 task 4) is future work, not
+for that). A larger multi-species/tissue reference cohort is future work, not
 silently substituted here.
 }
 

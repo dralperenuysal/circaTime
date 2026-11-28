@@ -157,8 +157,7 @@ availableReferenceModels <- function() {
 #' genes in a *different* species' symbol convention than the bundled model - see
 #' those arguments below - but this remains one-to-one symbol/ortholog matching,
 #' not full Ensembl-ID mapping within a single species (see [standardizeGeneIds()]
-#' for that). A larger multi-species/tissue reference cohort (the `circaTimeData`
-#' ExperimentHub package, AGENTS.md Section 9 Phase 4 task 4) is future work, not
+#' for that). A larger multi-species/tissue reference cohort is future work, not
 #' silently substituted here.
 #'
 #' @section Bayesian credible interval (Phase 3 Step 3.3):

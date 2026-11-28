@@ -1,3 +1,9 @@
+# circaTime 1.1.2
+
+* Removed references to the unpublished `circaTimeData` package; the
+  `inst/scripts/ingest_*.R` scripts rebuild the benchmark cohorts from GEO.
+* Removed a stray development script from the package sources.
+
 # circaTime 1.1.1
 
 * README and `citation("circaTime")` updated for the Bioconductor release

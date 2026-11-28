@@ -45,8 +45,10 @@ bm <- benchmarkPhase(se, truth_col = "phase", methods = "timetable", nFolds = 5,
 bm$summary
 
 ## ----transfer, eval = FALSE---------------------------------------------------
-# seMicroarray <- circaTimeData::circaTimeData("GSE54650") # same study, microarray
-# seRnaseq <- circaTimeData::circaTimeData("GSE54651")     # same study, RNA-seq
+# # Build both objects from GEO first, from a clone of the source repository, with
+# # inst/scripts/ingest_GSE54650.R and inst/scripts/ingest_GSE54651.R
+# seMicroarray <- readRDS("benchmarks/data/GSE54650_se.rds") # same study, microarray
+# seRnaseq <- readRDS("benchmarks/data/GSE54651_se.rds")     # same study, RNA-seq
 # liverMicro <- seMicroarray[, SummarizedExperiment::colData(seMicroarray)$tissue == "Liv"]
 # liverRnaseq <- seRnaseq[, SummarizedExperiment::colData(seRnaseq)$tissue == "Liv"]
 # 

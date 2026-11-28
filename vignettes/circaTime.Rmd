@@ -208,8 +208,10 @@ answers that, reusing the same engine registry and circular-error metrics as
 came from instead of drawn as cross-validation folds:
 
 ```{r transfer, eval = FALSE}
-seMicroarray <- circaTimeData::circaTimeData("GSE54650") # same study, microarray
-seRnaseq <- circaTimeData::circaTimeData("GSE54651")     # same study, RNA-seq
+# Build both objects from GEO first, from a clone of the source repository, with
+# inst/scripts/ingest_GSE54650.R and inst/scripts/ingest_GSE54651.R
+seMicroarray <- readRDS("benchmarks/data/GSE54650_se.rds") # same study, microarray
+seRnaseq <- readRDS("benchmarks/data/GSE54651_se.rds")     # same study, RNA-seq
 liverMicro <- seMicroarray[, SummarizedExperiment::colData(seMicroarray)$tissue == "Liv"]
 liverRnaseq <- seRnaseq[, SummarizedExperiment::colData(seRnaseq)$tissue == "Liv"]
 
@@ -367,10 +369,7 @@ the test rather than allowed to add noise to it; the number dropped is reported 
 This is an early snapshot, and it is worth being explicit about the edges:
 
 - Only mouse (`species = "Mmusculus"`) tissues from GSE54650 are currently bundled;
-  see `availableReferenceModels()` for the exact list. A larger, more
-  tissue/species-diverse reference cohort lives in the separate companion
-  `circaTimeData` ExperimentHub package rather than being bundled directly in
-  `circaTime` itself.
+  see `availableReferenceModels()` for the exact list.
 - `standardizeGeneIds()`/`mapOrthologs()`/`estimatePhase(data_species = )` (above)
   cover ID-type translation and one-to-one mouse↔human ortholog mapping, but there
   is still no *bundled reference model* trained on human data to map onto — an

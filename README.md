@@ -136,9 +136,9 @@ wrapped and usable through their `fit*()`/`predict*()` functions and
 pre-trained `estimatePhase()` models (their fitted objects are much larger for no
 measured accuracy benefit). Call `availableReferenceModels()` for the exact current
 list. Additional labelled cohorts (human whole blood, GSE56931; mouse liver
-single-cell pseudobulk, GSE145197) used for benchmarking and transfer testing,
-but not yet bundled as trained reference models, will be distributed through a
-companion `circaTimeData` ExperimentHub package (in preparation, not yet public).
+single-cell pseudobulk, GSE145197) used for benchmarking and transfer testing are
+not bundled as trained reference models; the `inst/scripts/ingest_*.R` scripts
+rebuild each cohort from GEO.
 
 ## License
 
