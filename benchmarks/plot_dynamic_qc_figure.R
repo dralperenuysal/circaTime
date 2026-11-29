@@ -64,14 +64,14 @@ aucAmp <- aucTrap(rocAmp$fpr, rocAmp$tpr)
 aucCoh <- aucTrap(rocCoh$fpr, rocCoh$tpr)
 
 drawFigure <- function() {
-  graphics::par(mfrow = c(1, 2), mar = c(4.2, 4.2, 3, 1), cex.main = 1)
+  graphics::par(mfrow = c(1, 2), mar = c(4.2, 4.2, 2, 1))
 
   # --- Panel A: core-clock vs. downstream gene, young vs. aged, real ZT --------
   ageCol <- ifelse(res$age_group == "aged", "firebrick", "steelblue4")
   graphics::plot(res$zt, zScore(mat[coreGene, ]), col = ageCol, pch = 19,
-    xlab = "ZT (h)", ylab = "Expression (z-score)",
-    main = sprintf("A. Core clock (%s) vs. downstream (%s)", coreGene, downGene)
+    xlab = "ZT (h)", ylab = "Expression (z-score)"
   )
+  graphics::mtext("a", side = 3, adj = 0, line = 0.5, font = 2, cex = 1.2)
   graphics::points(res$zt, zScore(mat[downGene, ]), col = ageCol, pch = 1)
   for (grp in c("aged", "young")) {
     col <- if (grp == "aged") "firebrick" else "steelblue4"
@@ -88,9 +88,9 @@ drawFigure <- function() {
   # --- Panel B: ROC curves, fixed amplitude vs. dynamic coherence --------------
   graphics::plot(rocAmp$fpr, rocAmp$tpr, type = "l", lwd = 2, col = "firebrick",
     xlim = c(0, 1), ylim = c(0, 1),
-    xlab = "False positive rate", ylab = "True positive rate",
-    main = "B. Detecting worst-quartile-error samples"
+    xlab = "False positive rate", ylab = "True positive rate"
   )
+  graphics::mtext("b", side = 3, adj = 0, line = 0.5, font = 2, cex = 1.2)
   graphics::lines(rocCoh$fpr, rocCoh$tpr, lwd = 2, col = "darkorange3")
   graphics::abline(0, 1, lty = 2, col = "grey50")
   graphics::legend("bottomright", bty = "n", cex = 0.8,
@@ -105,7 +105,7 @@ drawFigure()
 grDevices::dev.off()
 
 dir.create("paper/figures", showWarnings = FALSE, recursive = TRUE)
-grDevices::pdf("paper/figures/Fig3.pdf", width = 1100 / 120, height = 550 / 120)
+grDevices::cairo_pdf("paper/figures/Fig3.pdf", width = 1100 / 120, height = 550 / 120)
 drawFigure()
 grDevices::dev.off()
 grDevices::png("paper/figures/Fig3.png", width = 1100, height = 550, res = 120)

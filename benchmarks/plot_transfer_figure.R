@@ -10,12 +10,11 @@ R <- stats::aggregate(pred ~ direction + method + tissue, data = p,
 tissues <- c("Adr", "Aor", "Bstm", "BFat", "Cer", "Hrt", "Hyp", "Kid", "Liv", "Lun", "Mus", "WFat")
 methods <- c("timetable", "taufisher", "zeitzeiger", "timesignatr")
 labels <- c("Timetable", "tauFisher", "ZeitZeiger", "TimeSignature")
-panels <- c(microarray_to_rnaseq = "A. Microarray to RNA-seq",
-            rnaseq_to_microarray = "B. RNA-seq to microarray")
+panels <- c(microarray_to_rnaseq = "a", rnaseq_to_microarray = "b")
 pal <- grDevices::hcl.colors(100, "Blues 3", rev = TRUE)
 
 drawFigure <- function() {
-  graphics::par(mfrow = c(1, 2), mar = c(6, 4, 3, 1))
+  graphics::par(mfrow = c(1, 2), mar = c(6, 4, 2, 1))
   for (dd in names(panels)) {
     pick <- function(df, col) outer(tissues, methods, Vectorize(function(t, m) {
       df[[col]][df$direction == dd & df$tissue == t & df$method == m]
@@ -24,8 +23,8 @@ drawFigure <- function() {
     const <- pick(R, "pred") > 0.9
     flip <- rev(seq_along(tissues))
     graphics::image(seq_along(methods), seq_along(tissues), t(mae[flip, ]),
-                    col = pal, zlim = c(0, 7), axes = FALSE, xlab = "", ylab = "",
-                    main = panels[[dd]])
+                    col = pal, zlim = c(0, 7), axes = FALSE, xlab = "", ylab = "")
+    graphics::mtext(panels[[dd]], side = 3, adj = 0, line = 0.5, font = 2, cex = 1.2)
     graphics::axis(1, seq_along(methods), labels, las = 2, cex.axis = 0.85)
     graphics::axis(2, seq_along(tissues), tissues[flip], las = 1, cex.axis = 0.85)
     for (i in seq_along(tissues)) for (j in seq_along(methods)) {
@@ -37,7 +36,7 @@ drawFigure <- function() {
   }
 }
 
-grDevices::pdf("paper/figures/Fig4.pdf", width = 9, height = 5.2)
+grDevices::cairo_pdf("paper/figures/Fig4.pdf", width = 9, height = 5.2)
 drawFigure()
 invisible(grDevices::dev.off())
 grDevices::png("paper/figures/Fig4.png", width = 1350, height = 780, res = 150)

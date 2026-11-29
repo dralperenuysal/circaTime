@@ -21,10 +21,11 @@ drawFigure <- function() {
   graphics::layout(matrix(c(1, 2), nrow = 1), widths = c(1, 1.05))
 
   # --- Panel A: type-I error vs n/group, one line per phase distribution -----
-  graphics::par(mar = c(4.5, 4.5, 3, 1))
+  graphics::par(mar = c(4.5, 4.5, 2, 1))
   graphics::plot(NA, xlim = range(nGrid), ylim = c(0, 0.09), log = "x",
     xlab = "n per group", ylab = "Rejection rate (null, alpha=0.05)",
-    main = "A. Type-I error (2 groups)", cex.main = 0.95, xaxt = "n")
+    xaxt = "n")
+  graphics::mtext("a", side = 3, adj = 0, line = 0.5, font = 2, cex = 1.2)
   graphics::axis(1, at = nGrid, labels = nGrid)
   graphics::abline(h = 0.05, lty = 2, col = "grey40")
   for (i in seq_along(distLevels)) {
@@ -36,17 +37,17 @@ drawFigure <- function() {
     legend = distLabels)
 
   # --- Panel B: power curves vs offset (h), one line per n, kappa=2 ----------
-  graphics::par(mar = c(4.5, 4.2, 3, 1))
+  graphics::par(mar = c(4.5, 4.2, 2, 1))
   graphics::plot(NA, xlim = range(offsets), ylim = c(0, 1),
-    xlab = "Mean phase offset between groups (h)", ylab = "Rejection rate (power)",
-    main = "B. Power (2 groups, von Mises k=2)", cex.main = 0.95)
+    xlab = "Mean phase offset between groups (h)", ylab = "Rejection rate (power)")
+  graphics::mtext("b", side = 3, adj = 0, line = 0.5, font = 2, cex = 1.2)
   graphics::abline(h = 0.05, lty = 2, col = "grey40")
   for (i in seq_along(nGrid)) {
     sub <- pw[pw$n_per_group == nGrid[i], ]
     sub <- sub[order(sub$offset_hours), ]
     graphics::lines(sub$offset_hours, sub$rejection_rate, col = nCol[i], lwd = 2, type = "b", pch = 16)
   }
-  graphics::legend("bottomright", bty = "n", cex = 0.7, col = nCol, lwd = 2, pch = 16,
+  graphics::legend("bottomright", inset = c(0, 0.07), bty = "n", cex = 0.7, col = nCol, lwd = 2, pch = 16,
     legend = paste0("n=", nGrid, "/group"))
 }
 
@@ -55,7 +56,7 @@ drawFigure()
 grDevices::dev.off()
 
 dir.create("paper/figures", showWarnings = FALSE, recursive = TRUE)
-grDevices::pdf("paper/figures/Fig5.pdf", width = 1300 / 120, height = 550 / 120)
+grDevices::cairo_pdf("paper/figures/Fig5.pdf", width = 1300 / 120, height = 550 / 120)
 drawFigure()
 grDevices::dev.off()
 grDevices::png("paper/figures/Fig5.png", width = 1300, height = 550, res = 120)
