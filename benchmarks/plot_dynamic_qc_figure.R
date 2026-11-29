@@ -12,6 +12,9 @@ suppressMessages({
 pkgload::load_all(".", quiet = TRUE)
 
 res <- utils::read.csv("benchmarks/results/phase3_dynamic_qc_GSE84511_persample.csv")
+qc <- utils::read.csv("benchmarks/results/phase3_dynamic_qc_vs_legacy.csv")
+pSelCoh <- qc$p_selection_corrected[qc$dataset == "GSE84511" & qc$flag == "dynamic_coherence"]
+pSelAmp <- qc$p_selection_corrected[qc$dataset == "GSE84511" & qc$flag == "legacy_amplitude"]
 se <- readRDS("benchmarks/data/GSE84511_se.rds")
 mat <- assay(se, "logExpr")[, res$sample, drop = FALSE]
 
@@ -61,7 +64,7 @@ aucAmp <- aucTrap(rocAmp$fpr, rocAmp$tpr)
 aucCoh <- aucTrap(rocCoh$fpr, rocCoh$tpr)
 
 drawFigure <- function() {
-  graphics::par(mfrow = c(1, 2), mar = c(4.2, 4.2, 3, 1))
+  graphics::par(mfrow = c(1, 2), mar = c(4.2, 4.2, 3, 1), cex.main = 1)
 
   # --- Panel A: core-clock vs. downstream gene, young vs. aged, real ZT --------
   ageCol <- ifelse(res$age_group == "aged", "firebrick", "steelblue4")
@@ -91,8 +94,8 @@ drawFigure <- function() {
   graphics::lines(rocCoh$fpr, rocCoh$tpr, lwd = 2, col = "darkorange3")
   graphics::abline(0, 1, lty = 2, col = "grey50")
   graphics::legend("bottomright", bty = "n", cex = 0.8,
-    legend = c(sprintf("fixed amplitude (AUC=%.2f, p=0.46)", aucAmp),
-               sprintf("dynamic coherence (AUC=%.2f, p_sel=0.019)", aucCoh),
+    legend = c(sprintf("fixed amplitude (AUC=%.3f, p_sel=%.3f)", aucAmp, pSelAmp),
+               sprintf("dynamic coherence (AUC=%.3f, p_sel=%.3f)", aucCoh, pSelCoh),
                "chance"),
     lty = c(1, 1, 2), lwd = c(2, 2, 1), col = c("firebrick", "darkorange3", "grey50"))
 }

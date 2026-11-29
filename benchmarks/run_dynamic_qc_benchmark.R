@@ -89,6 +89,7 @@ sePath <- "benchmarks/data/GSE54650_se.rds"
 if (file.exists(resPath) && file.exists(sePath)) {
   cat("[GSE54650] loading\n")
   res <- utils::read.csv(resPath, stringsAsFactors = FALSE)
+  res$error <- round(res$error, 8) # keep mathematically tied errors tied (rank tests)
   se <- readRDS(sePath)
   mat <- assay(se, "logExpr")[, res$sample, drop = FALSE]
 
@@ -119,6 +120,7 @@ sePath <- "benchmarks/data/GSE84511_se.rds"
 if (file.exists(resPath) && file.exists(sePath)) {
   cat("[GSE84511] loading\n")
   res <- utils::read.csv(resPath, stringsAsFactors = FALSE)
+  res$error <- round(res$error, 8) # keep mathematically tied errors tied (rank tests)
   se <- readRDS(sePath)
   mat <- assay(se, "logExpr")[, res$sample, drop = FALSE]
 

@@ -74,7 +74,9 @@ for (k in seq_len(nFolds)) {
 }
 stopifnot(!anyNA(predAll))
 
-err <- circularError(predAll, truth)
+# Circular errors lie on a coarse grid, so many are mathematically tied; rounding
+# removes ~1e-15 floating-point noise that would otherwise break ties in rank tests.
+err <- round(circularError(predAll, truth), 8)
 cat(sprintf("Overall circularMAE: %.3fh\n", mean(err)))
 errByAge <- tapply(err, ageGroup, mean)
 cat("Mean circularError by age group:\n")

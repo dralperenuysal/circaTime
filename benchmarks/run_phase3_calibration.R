@@ -134,7 +134,9 @@ cal <- calibrationCurve(ciAll, ciAll$truth, levels = c(0.5, 0.7, 0.8, 0.9, 0.95)
 cat("\n== Calibration: nominal vs empirical coverage (pooled, all tissues) ==\n")
 print(cal)
 
-err <- circularError(ciAll$phase, ciAll$truth)
+# Circular errors lie on a coarse grid, so many are mathematically tied; rounding
+# removes ~1e-15 floating-point noise that would otherwise break ties in rank tests.
+err <- round(circularError(ciAll$phase, ciAll$truth), 8)
 ampVec <- ampAll$amp[match(paste(ciAll$tissue, ciAll$sample), paste(ampAll$tissue, ampAll$sample))]
 
 thr <- deriveAmplitudeThreshold(ampVec, err)
