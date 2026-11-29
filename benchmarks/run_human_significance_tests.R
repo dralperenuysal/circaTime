@@ -22,10 +22,10 @@ resid <- utils::read.csv("benchmarks/results/revision_human_GSE56931_persample.c
 ok <- resid[!resid$fold_failed & !is.na(resid$pred), ]
 
 methods <- c("timetable", "zeitzeiger", "timesignatr", "taufisher")
-subjMat <- stats::reshape(
-  ok[, c("donor", "method", "circular_error")],
-  idvar = "donor", timevar = "method", direction = "wide"
-)
+# One value per (subject, method): that subject's MEAN circular error over all of
+# its samples. (reshape() alone would silently keep only the first sample.)
+subjLong <- stats::aggregate(circular_error ~ donor + method, data = ok, FUN = mean)
+subjMat <- stats::reshape(subjLong, idvar = "donor", timevar = "method", direction = "wide")
 colnames(subjMat) <- sub("^circular_error\\.", "", colnames(subjMat))
 subjMat <- subjMat[, c("donor", methods)]
 stopifnot(nrow(subjMat) == 14, !anyNA(subjMat[, methods]))

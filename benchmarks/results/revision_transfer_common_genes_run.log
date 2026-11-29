@@ -1,0 +1,272 @@
+[2026-11-28 23:09:33] microarray_to_rnaseq Adr timetable
+[2026-11-28 23:09:33] microarray_to_rnaseq Adr taufisher
+[2026-11-28 23:11:35] microarray_to_rnaseq Adr zeitzeiger
+[2026-11-28 23:11:35] microarray_to_rnaseq Adr timesignatr
+Loading required package: glmnet
+Loading required package: Matrix
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loaded glmnet 5.0
+[2026-11-28 23:11:37] microarray_to_rnaseq Aor timetable
+[2026-11-28 23:11:37] microarray_to_rnaseq Aor taufisher
+[2026-11-28 23:13:39] microarray_to_rnaseq Aor zeitzeiger
+[2026-11-28 23:13:40] microarray_to_rnaseq Aor timesignatr
+[2026-11-28 23:13:41] microarray_to_rnaseq Bstm timetable
+[2026-11-28 23:13:41] microarray_to_rnaseq Bstm taufisher
+[2026-11-28 23:15:48] microarray_to_rnaseq Bstm zeitzeiger
+[2026-11-28 23:15:48] microarray_to_rnaseq Bstm timesignatr
+[2026-11-28 23:15:49] microarray_to_rnaseq BFat timetable
+[2026-11-28 23:15:49] microarray_to_rnaseq BFat taufisher
+[2026-11-28 23:17:50] microarray_to_rnaseq BFat zeitzeiger
+[2026-11-28 23:17:50] microarray_to_rnaseq BFat timesignatr
+[2026-11-28 23:17:51] microarray_to_rnaseq Cer timetable
+[2026-11-28 23:17:52] microarray_to_rnaseq Cer taufisher
+[2026-11-28 23:19:56] microarray_to_rnaseq Cer zeitzeiger
+[2026-11-28 23:19:56] microarray_to_rnaseq Cer timesignatr
+[2026-11-28 23:19:57] microarray_to_rnaseq Hrt timetable
+[2026-11-28 23:19:58] microarray_to_rnaseq Hrt taufisher
+[2026-11-28 23:22:03] microarray_to_rnaseq Hrt zeitzeiger
+[2026-11-28 23:22:03] microarray_to_rnaseq Hrt timesignatr
+[2026-11-28 23:22:04] microarray_to_rnaseq Hyp timetable
+[2026-11-28 23:22:05] microarray_to_rnaseq Hyp taufisher
+[2026-11-28 23:24:06] microarray_to_rnaseq Hyp zeitzeiger
+[2026-11-28 23:24:06] microarray_to_rnaseq Hyp timesignatr
+[2026-11-28 23:24:07] microarray_to_rnaseq Kid timetable
+[2026-11-28 23:24:08] microarray_to_rnaseq Kid taufisher
+[2026-11-28 23:26:09] microarray_to_rnaseq Kid zeitzeiger
+[2026-11-28 23:26:10] microarray_to_rnaseq Kid timesignatr
+[2026-11-28 23:26:11] microarray_to_rnaseq Liv timetable
+[2026-11-28 23:26:11] microarray_to_rnaseq Liv taufisher
+[2026-11-28 23:28:20] microarray_to_rnaseq Liv zeitzeiger
+[2026-11-28 23:28:21] microarray_to_rnaseq Liv timesignatr
+[2026-11-28 23:28:22] microarray_to_rnaseq Lun timetable
+[2026-11-28 23:28:22] microarray_to_rnaseq Lun taufisher
+[2026-11-28 23:30:40] microarray_to_rnaseq Lun zeitzeiger
+[2026-11-28 23:30:40] microarray_to_rnaseq Lun timesignatr
+[2026-11-28 23:30:42] microarray_to_rnaseq Mus timetable
+[2026-11-28 23:30:42] microarray_to_rnaseq Mus taufisher
+[2026-11-28 23:33:09] microarray_to_rnaseq Mus zeitzeiger
+[2026-11-28 23:33:10] microarray_to_rnaseq Mus timesignatr
+[2026-11-28 23:33:11] microarray_to_rnaseq WFat timetable
+[2026-11-28 23:33:11] microarray_to_rnaseq WFat taufisher
+[2026-11-28 23:35:33] microarray_to_rnaseq WFat zeitzeiger
+[2026-11-28 23:35:33] microarray_to_rnaseq WFat timesignatr
+[2026-11-28 23:35:35] rnaseq_to_microarray Adr timetable
+[2026-11-28 23:35:35] rnaseq_to_microarray Adr taufisher
+[2026-11-28 23:38:23] rnaseq_to_microarray Adr zeitzeiger
+[2026-11-28 23:38:23] rnaseq_to_microarray Adr timesignatr
+[2026-11-28 23:38:24] rnaseq_to_microarray Aor timetable
+[2026-11-28 23:38:25] rnaseq_to_microarray Aor taufisher
+[2026-11-28 23:40:52] rnaseq_to_microarray Aor zeitzeiger
+[2026-11-28 23:40:53] rnaseq_to_microarray Aor timesignatr
+[2026-11-28 23:40:54] rnaseq_to_microarray Bstm timetable
+[2026-11-28 23:40:54] rnaseq_to_microarray Bstm taufisher
+[2026-11-28 23:43:02] rnaseq_to_microarray Bstm zeitzeiger
+[2026-11-28 23:43:03] rnaseq_to_microarray Bstm timesignatr
+[2026-11-28 23:43:04] rnaseq_to_microarray BFat timetable
+[2026-11-28 23:43:04] rnaseq_to_microarray BFat taufisher
+[2026-11-28 23:45:49] rnaseq_to_microarray BFat zeitzeiger
+[2026-11-28 23:45:49] rnaseq_to_microarray BFat timesignatr
+[2026-11-28 23:45:51] rnaseq_to_microarray Cer timetable
+[2026-11-28 23:45:51] rnaseq_to_microarray Cer taufisher
+[2026-11-28 23:47:58] rnaseq_to_microarray Cer zeitzeiger
+[2026-11-28 23:47:59] rnaseq_to_microarray Cer timesignatr
+[2026-11-28 23:48:00] rnaseq_to_microarray Hrt timetable
+[2026-11-28 23:48:01] rnaseq_to_microarray Hrt taufisher
+[2026-11-28 23:50:49] rnaseq_to_microarray Hrt zeitzeiger
+[2026-11-28 23:50:49] rnaseq_to_microarray Hrt timesignatr
+[2026-11-28 23:50:51] rnaseq_to_microarray Hyp timetable
+[2026-11-28 23:50:51] rnaseq_to_microarray Hyp taufisher
+[2026-11-28 23:53:00] rnaseq_to_microarray Hyp zeitzeiger
+[2026-11-28 23:53:01] rnaseq_to_microarray Hyp timesignatr
+[2026-11-28 23:53:02] rnaseq_to_microarray Kid timetable
+[2026-11-28 23:53:03] rnaseq_to_microarray Kid taufisher
+[2026-11-28 23:56:16] rnaseq_to_microarray Kid zeitzeiger
+[2026-11-28 23:56:16] rnaseq_to_microarray Kid timesignatr
+[2026-11-28 23:56:18] rnaseq_to_microarray Liv timetable
+[2026-11-28 23:56:18] rnaseq_to_microarray Liv taufisher
+[2026-11-28 23:59:28] rnaseq_to_microarray Liv zeitzeiger
+[2026-11-28 23:59:28] rnaseq_to_microarray Liv timesignatr
+[2026-11-28 23:59:30] rnaseq_to_microarray Lun timetable
+[2026-11-28 23:59:30] rnaseq_to_microarray Lun taufisher
+[2026-11-29 00:02:04] rnaseq_to_microarray Lun zeitzeiger
+[2026-11-29 00:02:04] rnaseq_to_microarray Lun timesignatr
+[2026-11-29 00:02:06] rnaseq_to_microarray Mus timetable
+[2026-11-29 00:02:06] rnaseq_to_microarray Mus taufisher
+[2026-11-29 00:04:30] rnaseq_to_microarray Mus zeitzeiger
+[2026-11-29 00:04:31] rnaseq_to_microarray Mus timesignatr
+[2026-11-29 00:04:32] rnaseq_to_microarray WFat timetable
+[2026-11-29 00:04:32] rnaseq_to_microarray WFat taufisher
+[2026-11-29 00:06:33] rnaseq_to_microarray WFat zeitzeiger
+[2026-11-29 00:06:34] rnaseq_to_microarray WFat timesignatr
+There were 50 or more warnings (use warnings() to see the first 50)
+            direction tissue      method circular_mae circular_cor  n n_failed
+ microarray_to_rnaseq    Adr   timetable    1.0937500  -0.56692863  8        0
+ microarray_to_rnaseq    Adr   taufisher    1.6250000   0.66006091  8        0
+ microarray_to_rnaseq    Adr  zeitzeiger    5.3255065   0.74764400  8        0
+ microarray_to_rnaseq    Adr timesignatr    0.6920567  -0.93278398  8        0
+ microarray_to_rnaseq    Aor   timetable    1.7083333  -0.15063177  8        0
+ microarray_to_rnaseq    Aor   taufisher    2.5000000   0.89125983  8        0
+ microarray_to_rnaseq    Aor  zeitzeiger    1.2329708  -0.90582623  8        0
+ microarray_to_rnaseq    Aor timesignatr    3.2486753  -0.24656373  8        0
+ microarray_to_rnaseq   Bstm   timetable    2.1770833   0.12946539  8        0
+ microarray_to_rnaseq   Bstm   taufisher    4.8750000   0.01378288  8        0
+ microarray_to_rnaseq   Bstm  zeitzeiger    5.1337910   0.90638819  8        0
+ microarray_to_rnaseq   Bstm timesignatr    5.2377321   0.37030218  8        0
+ microarray_to_rnaseq   BFat   timetable    1.9062500  -0.09899573  8        0
+ microarray_to_rnaseq   BFat   taufisher    2.3750000   0.28173502  8        0
+ microarray_to_rnaseq   BFat  zeitzeiger    2.2399278   0.60043163  8        0
+ microarray_to_rnaseq   BFat timesignatr    3.4735953  -0.22745518  8        0
+ microarray_to_rnaseq    Cer   timetable    3.8958333   0.88397805  8        0
+ microarray_to_rnaseq    Cer   taufisher    4.7500000   0.57076591  8        0
+ microarray_to_rnaseq    Cer  zeitzeiger    5.7665519   0.67083102  8        0
+ microarray_to_rnaseq    Cer timesignatr    5.6360472  -0.56002771  8        0
+ microarray_to_rnaseq    Hrt   timetable    1.4583333   0.94054183  8        0
+ microarray_to_rnaseq    Hrt   taufisher    5.0000000   0.75846683  8        0
+ microarray_to_rnaseq    Hrt  zeitzeiger    1.0801192  -0.73321380  8        0
+ microarray_to_rnaseq    Hrt timesignatr    5.4729474   0.87787850  8        0
+ microarray_to_rnaseq    Hyp   timetable    4.0312500   0.06342188  8        0
+ microarray_to_rnaseq    Hyp   taufisher    4.5000000   0.97612876  8        0
+ microarray_to_rnaseq    Hyp  zeitzeiger    5.7153088   0.70932349  8        0
+ microarray_to_rnaseq    Hyp timesignatr    5.7555663   0.40613737  8        0
+ microarray_to_rnaseq    Kid   timetable    1.3125000   0.96824554  8        0
+ microarray_to_rnaseq    Kid   taufisher    2.1250000   0.95808375  8        0
+ microarray_to_rnaseq    Kid  zeitzeiger    2.3895021   0.93776876  8        0
+ microarray_to_rnaseq    Kid timesignatr    2.0488016   0.91976628  8        0
+ microarray_to_rnaseq    Liv   timetable    1.3541667   0.10364777  8        0
+ microarray_to_rnaseq    Liv   taufisher    1.5000000   0.28814050  8        0
+ microarray_to_rnaseq    Liv  zeitzeiger    3.2845221   0.76501642  8        0
+ microarray_to_rnaseq    Liv timesignatr    1.8502641   0.90467893  8        0
+ microarray_to_rnaseq    Lun   timetable    0.7604167   0.97392726  8        0
+ microarray_to_rnaseq    Lun   taufisher    1.3750000   0.70173350  8        0
+ microarray_to_rnaseq    Lun  zeitzeiger    4.3348819   0.81873287  8        0
+ microarray_to_rnaseq    Lun timesignatr    4.3637363   0.84434767  8        0
+ microarray_to_rnaseq    Mus   timetable    1.0416667  -0.08578824  8        0
+ microarray_to_rnaseq    Mus   taufisher    2.1250000   0.27800363  8        0
+ microarray_to_rnaseq    Mus  zeitzeiger    2.4999616   0.89295250  8        0
+ microarray_to_rnaseq    Mus timesignatr    1.2275264   0.05923775  8        0
+ microarray_to_rnaseq   WFat   timetable    1.3333333   0.38932525  8        0
+ microarray_to_rnaseq   WFat   taufisher    2.6250000   0.90537835  8        0
+ microarray_to_rnaseq   WFat  zeitzeiger    2.3073140  -0.09114532  8        0
+ microarray_to_rnaseq   WFat timesignatr    1.4318939  -0.95411986  8        0
+ rnaseq_to_microarray    Adr   timetable    2.1180556  -0.87022341 24        0
+ rnaseq_to_microarray    Adr   taufisher    4.6250000  -0.91071867 24        0
+ rnaseq_to_microarray    Adr  zeitzeiger    5.9970758  -0.72274980 24        0
+ rnaseq_to_microarray    Adr timesignatr    5.5596034  -0.94539679 24        0
+ rnaseq_to_microarray    Aor   timetable    1.6388889  -0.84603653 24        0
+ rnaseq_to_microarray    Aor   taufisher    5.7083333  -0.77054934 24        0
+ rnaseq_to_microarray    Aor  zeitzeiger    5.9996304  -0.01609603 24        0
+ rnaseq_to_microarray    Aor timesignatr    5.6589941  -0.61022101 24        0
+ rnaseq_to_microarray   Bstm   timetable    4.9236111  -0.79474151 24        0
+ rnaseq_to_microarray   Bstm   taufisher    6.0000000           NA 24        0
+ rnaseq_to_microarray   Bstm  zeitzeiger    6.0002275  -0.16158401 24        0
+ rnaseq_to_microarray   Bstm timesignatr    5.4349547   0.93863865 24        0
+ rnaseq_to_microarray   BFat   timetable    1.7465278  -0.76444932 24        0
+ rnaseq_to_microarray   BFat   taufisher    3.1666667   0.55392521 24        0
+ rnaseq_to_microarray   BFat  zeitzeiger    5.9843393  -0.41868819 24        0
+ rnaseq_to_microarray   BFat timesignatr    3.4414101  -0.92459893 24        0
+ rnaseq_to_microarray    Cer   timetable    3.5034722   0.68284741 24        0
+ rnaseq_to_microarray    Cer   taufisher    5.7916667   0.71529854 24        0
+ rnaseq_to_microarray    Cer  zeitzeiger    6.0003239  -0.22036998 24        0
+ rnaseq_to_microarray    Cer timesignatr    5.6569664  -0.83904456 24        0
+ rnaseq_to_microarray    Hrt   timetable    2.1701389  -0.83310484 24        0
+ rnaseq_to_microarray    Hrt   taufisher    3.8750000  -0.40662347 24        0
+ rnaseq_to_microarray    Hrt  zeitzeiger    5.9921672  -0.74453351 24        0
+ rnaseq_to_microarray    Hrt timesignatr    5.5226748  -0.73849921 24        0
+ rnaseq_to_microarray    Hyp   timetable    4.4062500   0.91337318 24        0
+ rnaseq_to_microarray    Hyp   taufisher    5.5833333  -0.46058919 24        0
+ rnaseq_to_microarray    Hyp  zeitzeiger    5.9965780  -0.11077834 24        0
+ rnaseq_to_microarray    Hyp timesignatr    5.8042328  -0.75074896 24        0
+ rnaseq_to_microarray    Kid   timetable    2.1076389   0.89023202 24        0
+ rnaseq_to_microarray    Kid   taufisher    5.6250000  -0.15117690 24        0
+ rnaseq_to_microarray    Kid  zeitzeiger    6.0005778  -0.31396271 24        0
+ rnaseq_to_microarray    Kid timesignatr    5.6655746  -0.73705373 24        0
+ rnaseq_to_microarray    Liv   timetable    1.3958333   0.62342205 24        0
+ rnaseq_to_microarray    Liv   taufisher    1.6250000  -0.27559290 24        0
+ rnaseq_to_microarray    Liv  zeitzeiger    5.9937501  -0.76928447 24        0
+ rnaseq_to_microarray    Liv timesignatr    0.9196902   0.66565950 24        0
+ rnaseq_to_microarray    Lun   timetable    0.8923611   0.78289154 24        0
+ rnaseq_to_microarray    Lun   taufisher    1.9583333  -0.91838702 24        0
+ rnaseq_to_microarray    Lun  zeitzeiger    5.9937238   0.65017460 24        0
+ rnaseq_to_microarray    Lun timesignatr    5.5285832   0.92877816 24        0
+ rnaseq_to_microarray    Mus   timetable    3.6805556   0.87591950 24        0
+ rnaseq_to_microarray    Mus   taufisher    4.0000000  -0.06890879 24        0
+ rnaseq_to_microarray    Mus  zeitzeiger    6.0000754   0.28763651 24        0
+ rnaseq_to_microarray    Mus timesignatr    5.8197043   0.64005924 24        0
+ rnaseq_to_microarray   WFat   timetable    0.8437500  -0.41463817 24        0
+ rnaseq_to_microarray   WFat   taufisher    5.4583333   0.79977501 24        0
+ rnaseq_to_microarray   WFat  zeitzeiger    5.9999932  -0.49404732 24        0
+ rnaseq_to_microarray   WFat timesignatr    5.2321061   0.78012438 24        0
+
+Mean circular MAE over tissues with predictions (see n_tissues):
+            direction      method circular_mae n_tissues
+ microarray_to_rnaseq   taufisher     2.947917        12
+ microarray_to_rnaseq timesignatr     3.369904        12
+ microarray_to_rnaseq   timetable     1.839410        12
+ microarray_to_rnaseq  zeitzeiger     3.442530        12
+ rnaseq_to_microarray   taufisher     4.451389        12
+ rnaseq_to_microarray timesignatr     5.020375        12
+ rnaseq_to_microarray   timetable     2.452257        12
+ rnaseq_to_microarray  zeitzeiger     5.996539        12
+
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-conda-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS/LAPACK: ~/data/miniconda3/envs/circa/lib/libopenblasp-r0.3.33.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Europe/Istanbul
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] glmnet_5.0                  Matrix_1.7-5               
+ [3] circaTime_1.1.4             testthat_3.3.2             
+ [5] SummarizedExperiment_1.40.0 Biobase_2.70.0             
+ [7] GenomicRanges_1.62.1        Seqinfo_1.0.0              
+ [9] IRanges_2.44.0              S4Vectors_0.48.0           
+[11] BiocGenerics_0.56.0         generics_0.1.4             
+[13] MatrixGenerics_1.22.0       matrixStats_1.5.0          
+[15] pkgload_1.5.3              
+
+loaded via a namespace (and not attached):
+ [1] shape_1.4.6.1       ks_1.15.2           lattice_0.22-9     
+ [4] numDeriv_2016.8-1.1 vctrs_0.7.3         tools_4.5.3        
+ [7] bitops_1.0-9        tibble_3.3.1        cluster_2.1.8.3    
+[10] tauFisher_1.0.0     pkgconfig_2.0.3     fds_1.9            
+[13] KernSmooth_2.23-26  data.table_1.18.4   RColorBrewer_1.1-3 
+[16] desc_1.4.3          lifecycle_1.0.5     compiler_4.5.3     
+[19] farver_2.1.2        brio_1.1.5          statmod_1.5.2      
+[22] codetools_0.2-20    rainbow_3.8         RCurl_1.98-1.19    
+[25] pracma_2.4.4        pillar_1.11.1       zeitzeiger_2.1.3   
+[28] MASS_7.3-66         limma_3.66.0        DelayedArray_0.36.0
+[31] iterators_1.0.14    abind_1.4-8         mclust_6.1.3       
+[34] foreach_1.5.2       bdsmatrix_1.3-7     tidyselect_1.2.1   
+[37] PMA_1.2-4           gnm_1.1-5           mvtnorm_1.4-2      
+[40] dplyr_1.2.1         qvcalc_1.0.4        splines_4.5.3      
+[43] pcaPP_2.0-5         rprojroot_2.1.1     grid_4.5.3         
+[46] colorspace_2.1-3    cli_3.6.6           SparseArray_1.10.8 
+[49] TimeSignatR_0.1.0   magrittr_2.0.5      S4Arrays_1.10.1    
+[52] survival_3.8-9      relimp_1.0-5        pkgbuild_1.4.8     
+[55] withr_3.0.3         scales_1.4.0        XVector_0.50.0     
+[58] otel_0.2.0          nnet_7.3-20         deSolve_1.42       
+[61] bbmle_1.0.25.1      MetaCycle_1.2.1     rlang_1.3.0        
+[64] Rcpp_1.1.2          glue_1.8.1          fda_6.3.0          
+[67] hdrcde_3.5.0        R6_2.6.1           
