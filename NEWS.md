@@ -1,3 +1,8 @@
+# circaTime 1.1.5
+
+* Documentation only: corrected a statement in the README about earlier
+  comparisons between phase-inference methods. No change to package code.
+
 # circaTime 1.1.4
 
 * `transferPhase()` now fits each engine only on genes also present in the test
