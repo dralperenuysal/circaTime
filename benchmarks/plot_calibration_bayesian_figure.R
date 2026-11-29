@@ -1,34 +1,29 @@
 # Two-panel figure for the manuscript's calibration + Bayesian-density story.
-# Reads only the CSVs already written by run_phase3_calibration.R and
-# run_bayesian_ci_benchmark.R - no package load needed, base graphics only
+# Reads the CSVs written by run_phase3_calibration.R; the Bayesian density and
+# interval come from the package's bayesianPhasePosterior(). Base graphics only
 # (matches plotCalibration()'s own style in R/confidence.R).
 # Run from the project root: Rscript benchmarks/plot_calibration_bayesian_figure.R
 
+pkgload::load_all(".", quiet = TRUE)
+
 calDf   <- utils::read.csv("benchmarks/results/phase3_calibration_GSE54650_timetable.csv")
 calNaiveDf <- utils::read.csv("benchmarks/results/phase3_calibration_GSE54650_timetable_naive.csv")
-tabDf   <- utils::read.csv("benchmarks/results/phase3_bayesian_vs_bootstrap_ci_GSE54650.csv")
 residDf <- utils::read.csv("benchmarks/results/phase3_residuals_GSE54650_timetable.csv")
 
-# Panel B example: one real Liver sample + its real bootstrap CI + the real
-# von Mises kappa fitted to Liver's residual pool (Table 5's "Liv" row).
+# Panel B example: one real Liver sample + its real bootstrap CI + the Bayesian
+# interval from the bundled Liver model's residual pool (as in
+# run_bayesian_ci_benchmark.R).
 ex <- residDf[residDf$tissue == "Liv" & residDf$sample == "GSM1321202", ]
-kappaLiv <- tabDf$kappa[tabDf$tissue == "Liv"]
 period <- 24
 point <- ex$phase
 
-# von Mises density on a grid, exactly bayesianPhasePosterior()'s construction
-# (R/confidence.R): f(t) ∝ exp(kappa * cos(2*pi*(t-point)/period)).
-grid <- seq(0, period, length.out = 721)
-dens <- exp(kappaLiv * cos(2 * pi * (grid - point) / period))
-dens <- dens / (sum(dens) * mean(diff(grid))) # normalize to integrate to 1
-
-# equal-tailed 80% credible interval from the same grid (nGrid-style ECDF inversion)
-level <- 0.8
-ord <- order(abs(grid - point))     # rank grid points by distance from the mode
-cum <- cumsum(dens[ord] * mean(diff(grid)))
-inSet <- ord[cum <= level]
-bayesLo <- point - min(period / 2, max(abs(grid[inSet] - point)))
-bayesHi <- point + min(period / 2, max(abs(grid[inSet] - point)))
+livModel <- circaTime:::.referenceModels[["Mmusculus.Liv.timetable.microarray"]]
+post <- bayesianPhasePosterior(point, livModel@residualPool, level = 0.8, nGrid = 721)
+kappaLiv <- post$kappa
+grid <- post$density[[1]]$phase
+dens <- post$density[[1]]$density
+bayesLo <- post$credible_lo
+bayesHi <- post$credible_hi
 
 bootLo <- ex$phase_lo
 bootHi <- ex$phase_hi
@@ -40,7 +35,7 @@ unionLen <- (bayesHi - bayesLo) + (bootHi - bootLo) - overlapLen
 jaccard <- overlapLen / unionLen
 
 drawFigure <- function() {
-  graphics::par(mfrow = c(1, 2), mar = c(4.2, 4.2, 3, 1))
+  graphics::par(mfrow = c(1, 2), mar = c(4.2, 4.2, 3, 1), cex.main = 1)
 
   # --- Panel A: calibration curve ---
   graphics::plot(calDf$nominal, calDf$empirical,
