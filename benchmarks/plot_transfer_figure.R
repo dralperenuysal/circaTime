@@ -37,10 +37,10 @@ drawFigure <- function() {
   }
 }
 
-grDevices::pdf("paper/figures/fig_transfer.pdf", width = 9, height = 5.2)
+grDevices::pdf("paper/figures/Fig4.pdf", width = 9, height = 5.2)
 drawFigure()
 invisible(grDevices::dev.off())
-grDevices::png("paper/figures/fig_transfer.png", width = 1350, height = 780, res = 150)
+grDevices::png("paper/figures/Fig4.png", width = 1350, height = 780, res = 150)
 drawFigure()
 invisible(grDevices::dev.off())
-cat("Wrote paper/figures/fig_transfer.pdf and .png\n")
+cat("Wrote paper/figures/Fig4.pdf and .png\n")

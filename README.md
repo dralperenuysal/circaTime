@@ -12,8 +12,7 @@ release 3.24. DOI: [10.18129/B9.bioc.circaTime](https://doi.org/10.18129/B9.bioc
 Tens of thousands of public RNA-seq samples have no recorded collection time, but
 circadian phase can often be recovered computationally from expression data alone.
 Several published methods do this, but they live in separate repositories, in
-different languages, take incompatible inputs, produce incompatible outputs, and have
-never been benchmarked against each other on shared, labelled ground truth.
+different languages, take incompatible inputs and produce incompatible outputs.
 `circaTime` does not introduce a new phase-inference algorithm — it wraps existing
 published methods behind one `SummarizedExperiment`-based interface, adds a shared
 cross-validation benchmarking harness, and adds a calibrated uncertainty layer:
