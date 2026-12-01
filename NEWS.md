@@ -1,3 +1,10 @@
+# circaTime 1.1.6
+
+* Documentation only, no change to package code behaviour: updated the quality
+  flag p-values to the current benchmark results, clarified that circaTime uses
+  the previous HGNC symbol ARNTL (approved symbol: BMAL1), and corrected gene
+  counts and model sizes in a model-training script comment.
+
 # circaTime 1.1.5
 
 * Documentation only: corrected a statement in the README about earlier

@@ -26,11 +26,12 @@ ortholog is dropped (\code{ortholog = NA}, \code{status} records why), never gue
 via a many-to-many mapping.
 }
 \details{
-\code{babelgene}'s bundled symbol table is a HomoloGene-vintage snapshot and can lag
-current HGNC symbols - verified directly for a gene this package cares about:
-the human ortholog of mouse \code{Arntl} is stored there under the legacy symbol
-\code{"BMAL1"}, not the current official \code{"ARNTL"}, so querying \code{"ARNTL"} on its own
-returns zero rows. To avoid that silently dropping known circadian genes, every
+\code{babelgene}'s bundled symbol table is a HomoloGene-vintage snapshot whose
+symbols need not match the ones circaTime uses - verified directly for a gene
+this package cares about: the human ortholog of mouse \code{Arntl} is stored there
+as \code{"BMAL1"} (the approved HGNC symbol since 2022), whereas circaTime uses the
+previous symbol \code{"ARNTL"} internally, so querying \code{"ARNTL"} on its own returns
+zero rows. To avoid that silently dropping known circadian genes, every
 query also tries the gene's known aliases from \code{circaTime}'s own alias table
 (the same one \code{\link[=standardizeGeneIds]{standardizeGeneIds()}} uses) in a single batched lookup, and
 results are relabelled back to the originally requested symbol.

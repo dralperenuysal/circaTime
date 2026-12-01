@@ -271,8 +271,9 @@ implementations, selected with `qc_method`:
   cohort in the call (`qc_min_samples`, default 10) since the panel is fit from
   it; below that it silently falls back to `"legacy"`
   (`metadata(se)$circaTime_qc$method_used` records which ran). On the same
-  young-vs-aged dataset where the legacy flag scored p=0.20, the dynamic score
-  reaches a selection-corrected p=0.0185 — see
+  young-vs-aged dataset where the legacy flag had a selection-corrected p=0.42,
+  the dynamic score reached p=0.021 (the difference between their AUCs was not
+  statistically significant) — see
   `benchmarks/run_dynamic_qc_benchmark.R` and `notes/decisions.md` Section 15
   for the full validation and why coherence is a *self-consistency* score (it is
   scored against `estimatePhase()`'s own phase estimate, not independent ground

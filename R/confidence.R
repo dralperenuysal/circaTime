@@ -27,7 +27,8 @@
 #' gene in this set share the same letters as the human symbol, differing only in
 #' case, so a single table serves both species without a separate mouse column.
 #'
-#' @return A `data.frame` with columns `symbol` (canonical human HGNC symbol),
+#' @return A `data.frame` with columns `symbol` (the human gene symbol that
+#'   circaTime treats as canonical),
 #'   `aliases` (semicolon-separated), `source` (citation).
 #' @examples
 #' head(coreClockGenes())
@@ -61,8 +62,9 @@ coreClockGenes <- function() {
 #' demonstrably worse phase error. On the two labelled real datasets tested so far
 #' this effect was **not** statistically significant: GSE54650 (12-tissue healthy
 #' mouse atlas, no aged/damped-clock samples; p=0.083) and GSE84511 (young vs aged
-#' mouse epidermal stem cells, real ZT ground truth; p=0.20 for the derived
-#' threshold, and mean amplitude barely differs by age group, p=0.74 - see
+#' mouse epidermal stem cells, real ZT ground truth; p=0.18 for the derived
+#' threshold, and mean amplitude barely differs by age group, two-sided Wilcoxon
+#' p=0.53 - see
 #' `benchmarks/results/phase3_amplitude_threshold_GSE84511_timetable.csv` and
 #' `notes/decisions.md`). The likely reason, per GSE84511's source
 #' paper (Solanas et al. 2017 Cell) and its companion liver study (Sato et

@@ -7,7 +7,8 @@
 coreClockGenes()
 }
 \value{
-A \code{data.frame} with columns \code{symbol} (canonical human HGNC symbol),
+A \code{data.frame} with columns \code{symbol} (the human gene symbol that
+circaTime treats as canonical),
 \code{aliases} (semicolon-separated), \code{source} (citation).
 }
 \description{

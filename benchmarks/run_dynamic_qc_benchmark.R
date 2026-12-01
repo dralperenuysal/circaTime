@@ -5,7 +5,7 @@
 # AGENTS.md Section 6 Step 3.2 subtask 3: statistically validate that the new QC
 # flag distinguishes low-quality/damped samples from good ones - the specific
 # weakness of the legacy fixed 16-gene amplitude flag, which reached only p=0.083
-# (GSE54650) and p=0.20 (GSE84511). Subtask 4 wants the two side by side, so both
+# (GSE54650) and p=0.18 (GSE84511). Subtask 4 wants the two side by side, so both
 # scores are computed on exactly the same samples and scored the same way.
 #
 # Reuses the cached out-of-fold cross-validation predictions rather than re-running

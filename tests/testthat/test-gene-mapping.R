@@ -143,8 +143,8 @@ test_that("mapOrthologs() maps known mouse<->human circadian gene orthologs", {
 
 test_that("mapOrthologs() resolves Arntl<->ARNTL despite babelgene's legacy BMAL1 symbol", {
   # Empirically verified (notes/decisions.md Section 8): babelgene's own
-  # human_symbol column for this gene's ortholog is "BMAL1", not the current HGNC
-  # symbol "ARNTL" - querying "ARNTL" directly returns zero rows from babelgene.
+  # human_symbol column for this gene's ortholog is "BMAL1" (the approved HGNC
+  # symbol since 2022), while circaTime uses the previous symbol "ARNTL" - querying "ARNTL" directly returns zero rows from babelgene.
   # This is exactly the AGENTS.md Section 4 Step 1.2.4 mandated test case.
   testthat::skip_if_not_installed("babelgene")
   mouseToHuman <- mapOrthologs("Arntl", fromSpecies = "Mmusculus", toSpecies = "Hsapiens")

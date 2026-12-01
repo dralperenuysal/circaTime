@@ -279,8 +279,8 @@ microarrayModels <- trainPlatform(
 )
 # tauFisher excluded here: MetaCycle's rhythmicity detection at the same thres =
 # 1.01 setting used for microarray selects 65-373 "periodic" genes per tissue on
-# this RNA-seq dataset (vs. ~15 on GSE54650), inflating tauFisher's pairwise-
-# gene-difference PCA_embedding to 30-47 MB PER TISSUE even after the
+# this RNA-seq dataset (vs. 10-17 on GSE54650), inflating tauFisher's pairwise-
+# gene-difference PCA_embedding to up to 46 MiB PER TISSUE even after the
 # environment-stripping fix above - verified directly (notes/decisions.md Section
 # 12), not assumed. That is a property of MetaCycle's detection behaving
 # differently on this platform/dataset, not a bug in the stripping fix or in

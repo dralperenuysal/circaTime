@@ -53,8 +53,9 @@ critically ill donors," and Phase 3's gate requires showing flagged samples have
 demonstrably worse phase error. On the two labelled real datasets tested so far
 this effect was \strong{not} statistically significant: GSE54650 (12-tissue healthy
 mouse atlas, no aged/damped-clock samples; p=0.083) and GSE84511 (young vs aged
-mouse epidermal stem cells, real ZT ground truth; p=0.20 for the derived
-threshold, and mean amplitude barely differs by age group, p=0.74 - see
+mouse epidermal stem cells, real ZT ground truth; p=0.18 for the derived
+threshold, and mean amplitude barely differs by age group, two-sided Wilcoxon
+p=0.53 - see
 \code{benchmarks/results/phase3_amplitude_threshold_GSE84511_timetable.csv} and
 \code{notes/decisions.md}). The likely reason, per GSE84511's source
 paper (Solanas et al. 2017 Cell) and its companion liver study (Sato et

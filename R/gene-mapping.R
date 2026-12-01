@@ -240,11 +240,12 @@
 #' ortholog is dropped (`ortholog = NA`, `status` records why), never guessed at
 #' via a many-to-many mapping.
 #'
-#' `babelgene`'s bundled symbol table is a HomoloGene-vintage snapshot and can lag
-#' current HGNC symbols - verified directly for a gene this package cares about:
-#' the human ortholog of mouse `Arntl` is stored there under the legacy symbol
-#' `"BMAL1"`, not the current official `"ARNTL"`, so querying `"ARNTL"` on its own
-#' returns zero rows. To avoid that silently dropping known circadian genes, every
+#' `babelgene`'s bundled symbol table is a HomoloGene-vintage snapshot whose
+#' symbols need not match the ones circaTime uses - verified directly for a gene
+#' this package cares about: the human ortholog of mouse `Arntl` is stored there
+#' as `"BMAL1"` (the approved HGNC symbol since 2022), whereas circaTime uses the
+#' previous symbol `"ARNTL"` internally, so querying `"ARNTL"` on its own returns
+#' zero rows. To avoid that silently dropping known circadian genes, every
 #' query also tries the gene's known aliases from `circaTime`'s own alias table
 #' (the same one [standardizeGeneIds()] uses) in a single batched lookup, and
 #' results are relabelled back to the originally requested symbol.
